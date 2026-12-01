@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Alert } from '../../components/ui';
 import { LogoMark } from '../../components/Logo';
 import { useAuth } from '../../context/AuthContext';
@@ -36,6 +36,11 @@ export default function Login() {
           <div><label htmlFor="password" className="label">Password</label><input id="password" type="password" required autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           {error && <Alert kind="error">{error}</Alert>}
           <button className="btn btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <p className="text-center text-sm text-muted">
+            <Link to="/admin/forgot-password" className="underline">
+              Forgot your password?
+            </Link>
+          </p>
         </div>
       </form>
     </main>

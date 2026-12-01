@@ -31,13 +31,28 @@ enum ServiceCategory {
 }
 
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(ADMIN)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id               String            @id @default(uuid())
+  name             String
+  email            String            @unique
+  passwordHash     String
+  role             Role              @default(ADMIN)
+  tokenVersion     Int               @default(0)
+  passwordResetOtp PasswordResetOtp?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model PasswordResetOtp {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  otpHash   String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
 }
 
 model Service {
@@ -100,33 +115,33 @@ model Enquiry {
 }
 
 model GalleryItem {
-  id          String          @id @default(uuid())
-  title       String
-  description String?
-  category    ServiceCategory
-  imageUrl    String
+  id           String          @id @default(uuid())
+  title        String
+  description  String?
+  category     ServiceCategory
+  imageUrl     String
   isStockImage Boolean         @default(true)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
 
   @@index([category])
   @@index([createdAt])
 }
 
 model BusinessSettings {
-  id             Int      @id @default(1)
-  businessName   String
-  tagline        String
-  description    String
-  phone          String
-  email          String
-  whatsapp       String
-  location       String
-  mapEmbedUrl    String?
-  openingHours   Json
-  socialLinks    Json
-  aiEnabled      Boolean  @default(true)
+  id               Int      @id @default(1)
+  businessName     String
+  tagline          String
+  description      String
+  phone            String
+  email            String
+  whatsapp         String
+  location         String
+  mapEmbedUrl      String?
+  openingHours     Json
+  socialLinks      Json
+  aiEnabled        Boolean  @default(true)
   aiWelcomeMessage String
-  aiBusinessInfo String   @default("")
-  updatedAt      DateTime @updatedAt
+  aiBusinessInfo   String   @default("")
+  updatedAt        DateTime @updatedAt
 }

@@ -60,6 +60,11 @@ export const api = {
   me: () => request<{ id: string; name: string; email: string; role: string }>('GET', '/auth/me', undefined, true),
   changePassword: (currentPassword: string, newPassword: string) =>
     request<{ message: string }>('POST', '/auth/change-password', { currentPassword, newPassword }, true),
+  requestPasswordOtp: (email: string) =>
+    request<{ message: string }>('POST', '/auth/request-password-otp', { email }),
+  resetPassword: (email: string, otp: string, newPassword: string) =>
+    request<{ message: string }>('POST', '/auth/reset-password', { email, otp, newPassword }),
+
 
   // public
   services: (category?: ServiceCategory) => request<Service[]>('GET', `/services${qs({ category })}`),

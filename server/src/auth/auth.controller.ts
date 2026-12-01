@@ -1,8 +1,21 @@
-import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
-import { ChangePasswordDto, LoginDto } from './dto';
+import {
+  ChangePasswordDto,
+  LoginDto,
+  RequestPasswordOtpDto,
+  ResetPasswordDto,
+} from './dto';
 import { JwtAuthGuard } from './guards';
 
 @ApiTags('Auth')
@@ -17,6 +30,20 @@ export class AuthController {
     return this.auth.login(dto.email, dto.password);
   }
 
+  @Post('request-password-otp')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  requestPasswordOtp(@Body() dto: RequestPasswordOtpDto) {
+    return this.auth.requestPasswordOtp(dto.email);
+  }
+
+  @Post('reset-password')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.auth.resetPassword(dto.email, dto.otp, dto.newPassword);
+  }
+
   @Get('me')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
@@ -29,7 +56,14 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
-  changePassword(@Req() req: { user: { id: string } }, @Body() dto: ChangePasswordDto) {
-    return this.auth.changePassword(req.user.id, dto.currentPassword, dto.newPassword);
+  changePassword(
+    @Req() req: { user: { id: string } },
+    @Body() dto: ChangePasswordDto,
+  ) {
+    return this.auth.changePassword(
+      req.user.id,
+      dto.currentPassword,
+      dto.newPassword,
+    );
   }
 }

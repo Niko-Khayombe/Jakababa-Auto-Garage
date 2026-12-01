@@ -12,9 +12,14 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       secretOrKey: process.env.JWT_SECRET as string,
     });
   }
-  async validate(payload: { sub: string }) {
-    const user = await this.users.findById(payload.sub); // rejects tokens of deleted users
-    if (!user) throw new UnauthorizedException();
+
+  async validate(payload: { sub: string; ver?: number }) {
+    const user = await this.users.findById(payload.sub);
+
+    if (!user || payload.ver !== user.tokenVersion) {
+      throw new UnauthorizedException();
+    }
+
     return { id: user.id, email: user.email, role: user.role };
   }
 }

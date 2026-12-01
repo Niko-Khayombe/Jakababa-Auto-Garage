@@ -12,6 +12,7 @@ import AiSettings from './pages/admin/AiSettings';
 import Appointments from './pages/admin/Appointments';
 import Dashboard from './pages/admin/Dashboard';
 import Enquiries from './pages/admin/Enquiries';
+import ForgotPassword from './pages/admin/ForgotPassword';
 import GalleryAdmin from './pages/admin/GalleryAdmin';
 import Login from './pages/admin/Login';
 import ServicesAdmin from './pages/admin/ServicesAdmin';
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
       <Route path="admin/login" element={<Login />} />
+      <Route path="admin/forgot-password" element={<ForgotPassword />} />
       <Route path="admin" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="appointments" element={<Appointments />} />
