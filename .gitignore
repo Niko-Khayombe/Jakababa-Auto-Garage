@@ -1,0 +1,24 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/coverage/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Generated Prisma client
+**/src/generated/
+
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Archives and OS files
+*.zip
+.DS_Store
+
+# Backup files
+*.backup

@@ -1,0 +1,132 @@
+// Jakababa Auto Garage database schema.
+generator client {
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ServiceCategory {
+  SPRAY_PAINTING
+  BODY_WORKS
+  MECHANICAL
+  DIAGNOSTICS
+  DETAILING
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id            String          @id @default(uuid())
+  name          String
+  slug          String          @unique
+  description   String
+  category      ServiceCategory
+  imageUrl      String?
+  startingPrice Int?
+  features      String[]        @default([])
+  benefits      String[]        @default([])
+  isActive      Boolean         @default(true)
+  sortOrder     Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  appointments  Appointment[]
+
+  @@index([isActive, sortOrder])
+  @@index([category])
+}
+
+model Appointment {
+  id                 String            @id @default(uuid())
+  customerName       String
+  phone              String
+  email              String?
+  vehicleMake        String
+  vehicleModel       String
+  registrationNumber String?
+  serviceId          String?
+  serviceName        String
+  preferredDate      DateTime          @db.Date
+  preferredTime      String
+  description        String
+  notes              String?
+  status             AppointmentStatus @default(PENDING)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  service            Service?          @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([preferredDate])
+  @@index([createdAt])
+  @@index([serviceId])
+}
+
+model Enquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+model GalleryItem {
+  id          String          @id @default(uuid())
+  title       String
+  description String?
+  category    ServiceCategory
+  imageUrl    String
+  isStockImage Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([category])
+  @@index([createdAt])
+}
+
+model BusinessSettings {
+  id             Int      @id @default(1)
+  businessName   String
+  tagline        String
+  description    String
+  phone          String
+  email          String
+  whatsapp       String
+  location       String
+  mapEmbedUrl    String?
+  openingHours   Json
+  socialLinks    Json
+  aiEnabled      Boolean  @default(true)
+  aiWelcomeMessage String
+  aiBusinessInfo String   @default("")
+  updatedAt      DateTime @updatedAt
+}

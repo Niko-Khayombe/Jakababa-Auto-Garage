@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Car detailing">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191E26"/><stop offset="1" stop-color="#101318"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect y="440" width="800" height="160" fill="#0c0f13"/><rect y="440" width="800" height="3" fill="#E6A817" opacity=".6"/>
+<path d="M260 120 Q260 150 290 150 Q260 150 260 180 Q260 150 230 150 Q260 150 260 120Z" fill="#E6A817"/><path d="M520 98 Q520 120 542 120 Q520 120 520 142 Q520 120 498 120 Q520 120 520 98Z" fill="#E6A817"/><path d="M620 196 Q620 230 654 230 Q620 230 620 264 Q620 230 586 230 Q620 230 620 196Z" fill="#E6A817"/><path d="M180 244 Q180 260 196 260 Q180 260 180 276 Q180 260 164 260 Q180 260 180 244Z" fill="#E6A817"/><path d="M420 188 Q420 200 432 200 Q420 200 420 212 Q420 200 408 200 Q420 200 420 188Z" fill="#E6A817"/><path d="M150 330 Q400 290 650 330" fill="none" stroke="#E6A817" stroke-width="2" opacity=".5"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M100 390 L100 360 Q100 335 130 330 L230 310 Q270 265 340 255 L490 255 Q550 258 585 305 L665 320 Q705 328 705 360 L705 390 Z" fill="#242b36" stroke="#E6A817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M268 305 Q292 276 345 268 L395 268 L395 305 Z" fill="#0c0f13"/><path d="M410 268 L490 268 Q525 272 548 305 L410 305 Z" fill="#0c0f13"/>
+<circle cx="220" cy="395" r="46" fill="#0c0f13" stroke="#3a4350" stroke-width="3"/><circle cx="220" cy="395" r="20" fill="#2c3440"/>
+<circle cx="590" cy="395" r="46" fill="#0c0f13" stroke="#3a4350" stroke-width="3"/><circle cx="590" cy="395" r="20" fill="#2c3440"/>
+<rect x="680" y="338" width="26" height="12" rx="4" fill="#E6A817" opacity=".9"/></g>
+<text x="24" y="574" fill="#7d8694" font-family="sans-serif" font-size="18">Sample illustration — Car detailing</text></svg>
