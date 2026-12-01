@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import SeoHead from './components/SeoHead';
 import AdminLayout from './layouts/AdminLayout';
 import PublicLayout from './layouts/PublicLayout';
 import About from './pages/About';
@@ -20,7 +21,9 @@ import SettingsAdmin from './pages/admin/SettingsAdmin';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <SeoHead />
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
@@ -41,6 +44,7 @@ export default function App() {
         <Route path="settings" element={<SettingsAdmin />} />
         <Route path="ai" element={<AiSettings />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
