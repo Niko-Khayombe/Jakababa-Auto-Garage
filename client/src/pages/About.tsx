@@ -22,7 +22,7 @@ export default function About() {
             <h1 className="text-5xl sm:text-6xl">About {s.businessName}</h1>
             <p className="prose-muted mt-5 text-lg">{s.description}</p>
           </div>
-          <Img src="/images/about-workshop.svg" alt="Automotive workshop and vehicle repair" className="w-full rounded-lg border border-line object-cover" />
+          <Img src="/images/generated/about-workshop.webp" alt="Automotive workshop and vehicle repair" className="w-full rounded-lg border border-line object-cover" />
         </div>
       </section>
 

@@ -38,7 +38,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden border-b border-line">
-        <Img src="/images/hero.svg" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager" />
+        <Img src="/images/generated/hero-garage.webp" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-transparent" />
         <div className="container-x flex min-h-[34rem] flex-col justify-center py-20 sm:min-h-[40rem]">
           <p className="hero-in text-sm font-semibold text-accent">{s.location ? `Spray painting · Body works · ${s.location}` : 'Spray painting · Body works · Automotive care'}</p>

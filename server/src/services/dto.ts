@@ -1,10 +1,11 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
-  ArrayMaxSize, IsArray, IsBoolean, IsEnum, IsInt, IsOptional, IsString, IsUrl, Max, MaxLength, Min, MinLength,
+  ArrayMaxSize, IsArray, IsBoolean, IsEnum, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength,
 } from 'class-validator';
 import { ServiceCategory } from '../generated/prisma/client';
 import { Trim } from '../common/transforms';
+import { IsImagePathOrUrl } from '../common/validators';
 
 const list = () =>
   Transform(({ value }) =>
@@ -22,7 +23,7 @@ export class CreateServiceDto {
   category: ServiceCategory;
 
   @ApiPropertyOptional({ description: 'Image URL (file upload is not implemented in v1)' })
-  @Trim() @IsOptional() @IsUrl({ require_protocol: true, protocols: ['http', 'https'] }) @MaxLength(1000)
+  @Trim() @IsOptional() @IsImagePathOrUrl() @MaxLength(1000)
   imageUrl?: string;
 
   @ApiPropertyOptional({ description: 'Optional starting price in KES' })
