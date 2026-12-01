@@ -53,7 +53,7 @@ export function ChatWidget() {
         </button>
       )}
       {open && (
-        <section role="dialog" aria-label="Chat assistant" className="fixed inset-x-0 bottom-0 z-50 flex h-[85vh] flex-col border border-line bg-panel shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[34rem] sm:w-96 sm:rounded-lg">
+        <section role="dialog" aria-label="Chat assistant" className="fixed inset-x-0 bottom-0 z-50 flex h-[min(85dvh,44rem)] flex-col border border-line bg-panel pb-[env(safe-area-inset-bottom)] shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[34rem] sm:w-96 sm:rounded-lg">
           <header className="flex items-center justify-between border-b border-line px-4 py-3">
             <div>
               <h2 className="text-lg leading-tight">Jakababa assistant</h2>

@@ -32,9 +32,9 @@ export default function Gallery() {
                 <li key={g.id}>
                   <button onClick={() => setActive(g)} className="group block w-full overflow-hidden rounded-lg border border-line text-left hover:border-accent">
                     <Img src={g.imageUrl} alt={`${g.title} — ${g.isStockImage ? 'illustrative image' : 'customer project photo'}`} className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                    <div className="flex items-center justify-between gap-2 p-3">
+                    <div className="flex flex-col items-start gap-1 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                       <span className="text-sm font-medium">{g.title}</span>
-                      <span className="shrink-0 text-xs text-muted">{CATEGORY_LABELS[g.category]} · {g.isStockImage ? 'Illustrative image' : 'Customer project'}</span>
+                      <span className="text-xs text-muted">{CATEGORY_LABELS[g.category]} · {g.isStockImage ? 'Illustrative image' : 'Customer project'}</span>
                     </div>
                   </button>
                 </li>

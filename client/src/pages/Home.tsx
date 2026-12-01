@@ -40,15 +40,15 @@ export default function Home() {
       <section className="relative isolate overflow-hidden border-b border-line">
         <Img src="/images/generated/hero-garage.webp" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-transparent" />
-        <div className="container-x flex min-h-[34rem] flex-col justify-center py-20 sm:min-h-[40rem]">
+        <div className="container-x flex min-h-[32rem] flex-col justify-center py-16 sm:min-h-[40rem] sm:py-20">
           <p className="hero-in text-sm font-semibold text-accent">{s.location ? `Spray painting · Body works · ${s.location}` : 'Spray painting · Body works · Automotive care'}</p>
-          <h1 className="hero-in-2 mt-4 max-w-3xl text-6xl leading-[0.95] sm:text-8xl">{s.tagline || 'Bringing Your Car Back to Life.'}</h1>
-          <p className="hero-in-3 mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          <h1 className="hero-in-2 mt-4 max-w-3xl text-5xl leading-[0.98] sm:text-7xl sm:leading-[0.95] lg:text-8xl">{s.tagline || 'Bringing Your Car Back to Life.'}</h1>
+          <p className="hero-in-3 mt-5 max-w-xl text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
             Resprays, dent and accident repair, mechanical work, diagnostics and detailing. Paint and bodywork are what we are known for.
           </p>
-          <div className="hero-in-3 mt-8 flex flex-wrap gap-3">
-            <Link to="/booking" className="btn btn-primary">Book a Service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            <Link to="/services" className="btn btn-ghost">Explore Our Services</Link>
+          <div className="hero-in-3 mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+            <Link to="/booking" className="btn btn-primary w-full sm:w-auto">Book a Service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <Link to="/services" className="btn btn-ghost w-full sm:w-auto">Explore Our Services</Link>
           </div>
         </div>
       </section>

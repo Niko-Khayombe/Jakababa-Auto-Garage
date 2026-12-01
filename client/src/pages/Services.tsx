@@ -37,7 +37,7 @@ export default function Services() {
                         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{s.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
                       </>
                     )}
-                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                       <Link to={`/booking?service=${s.id}`} className="btn btn-primary">Request this service</Link>
                       <Link to="/contact" className="text-sm font-semibold text-accent">Ask a question</Link>
                       {s.startingPrice != null && <span className="text-sm text-muted">From <strong className="text-fg">{formatKes(s.startingPrice)}</strong></span>}
